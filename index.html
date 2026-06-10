@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpeedCube</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <div id="header">
+      <h1>SpeedCube</h1>
+      <div id="nav-tabs">
+        <button class="tab-btn active" data-tab="solve">Solve</button>
+        <button class="tab-btn" data-tab="scramble">Custom Scramble</button>
+        <button class="tab-btn" data-tab="settings">Keybinds</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main">
+      <!-- Cube Canvas -->
+      <div id="cube-container">
+        <canvas id="cube-canvas" width="500" height="500"></canvas>
+      </div>
+
+      <!-- Side Panel -->
+      <div id="side-panel">
+        <!-- Scramble display -->
+        <div id="scramble-section">
+          <div id="scramble-label">SCRAMBLE</div>
+          <div id="scramble-display">Press Start to generate scramble</div>
+        </div>
+
+        <!-- Timer -->
+        <div id="timer-section">
+          <div id="timer-display">0.000</div>
+          <div id="timer-status">Ready</div>
+        </div>
+
+        <!-- Controls -->
+        <div id="controls-section">
+          <button id="start-btn">START / SPACE</button>
+          <button id="reset-btn">Reset</button>
+          <button id="showcase-btn" style="display:none">Replay Solution</button>
+        </div>
+
+        <!-- Solution display (after solve) -->
+        <div id="solution-section" style="display:none">
+          <div id="solution-label">YOUR SOLUTION</div>
+          <div id="solution-display"></div>
+          <div id="move-count"></div>
+        </div>
+
+        <!-- Move indicator -->
+        <div id="move-indicator"></div>
+      </div>
+    </div>
+
+    <!-- Custom Scramble Tab -->
+    <div id="tab-scramble" class="tab-content" style="display:none">
+      <h2>Custom Scramble</h2>
+      <p>Enter your scramble or scramble the cube manually, then press Start.</p>
+      <div id="custom-scramble-input-area">
+        <input type="text" id="custom-scramble-input" placeholder="e.g. R U R' U' F2 D L..." spellcheck="false">
+        <button id="apply-scramble-btn">Apply Scramble</button>
+      </div>
+      <p class="hint">Or use the keybinds on the cube directly, then press Start when ready.</p>
+      <div id="custom-scramble-preview"></div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="tab-settings" class="tab-content" style="display:none">
+      <h2>Keybinds</h2>
+      <div id="keybinds-grid"></div>
+      <button id="reset-keybinds-btn">Reset to Defaults</button>
+    </div>
+  </div>
+
+  <script src="cube.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
