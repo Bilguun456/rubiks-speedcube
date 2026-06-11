@@ -4,13 +4,15 @@
 const DEFAULT_KEYBINDS = {
   'R':  'r', 'L':  'l', 'U':  'u', 'D':  'd', 'F':  'f', 'B':  'b',
   'M':  'm', 'E':  'e', 'S':  's',
-  'x':  'ArrowRight', 'y': 'ArrowUp', 'z': 'ArrowDown',
-  'wide': 'Control',   // hold for wide moves (Rw, Lw, etc.)
-  'prime': 'Shift',    // hold for prime (')
-  'double': 'Alt',     // hold for 2 (double)
+  'y':  'ArrowRight', "y'": 'ArrowLeft',
+  'x':  'ArrowUp',   "x'": 'ArrowDown',
+  'z':  'z',
+  'wide': 'Control',
+  'prime': 'Shift',
+  'double': 'Alt',
 };
 
-const MOVE_KEYS = ['R','L','U','D','F','B','M','E','S','x','y','z'];
+const MOVE_KEYS = ['R','L','U','D','F','B','M','E','S','x',"x'",'y',"y'",'z'];
 
 // States
 const STATE_IDLE = 'idle';
@@ -292,9 +294,8 @@ class SpeedCubeGame {
 
     document.addEventListener('keyup', (e) => {
       held.delete(e.key);
-      // Reset tilt when rotation keys released
-      const rotKeys = [this.keybinds.x, this.keybinds.y, this.keybinds.z].map(k => k.toLowerCase());
-      if (rotKeys.includes(e.key.toLowerCase())) {
+      const rotKeys = [this.keybinds.x, this.keybinds["x'"], this.keybinds.y, this.keybinds["y'"], this.keybinds.z];
+      if (rotKeys.includes(e.key)) {
         this.renderer.setInspectTilt(0);
       }
     });
@@ -305,11 +306,11 @@ class SpeedCubeGame {
     const isPrime = held.has(this.keybinds.prime);
     const isDouble = held.has(this.keybinds.double);
 
-    // Find which move this key corresponds to
+    // Find which move this key corresponds to (exact match first)
     let baseMoveKey = null;
     for (const mk of MOVE_KEYS) {
       const boundKey = this.keybinds[mk] || '';
-      if (boundKey.toLowerCase() === key.toLowerCase() || boundKey === key) {
+      if (boundKey === key || boundKey.toLowerCase() === key.toLowerCase()) {
         baseMoveKey = mk;
         break;
       }
@@ -317,7 +318,9 @@ class SpeedCubeGame {
 
     if (!baseMoveKey) return null;
 
-    // Rotations (x, y, z) don't get wide
+    // Keys like "x'" and "y'" are already the full move name — don't add modifiers
+    if (baseMoveKey.endsWith("'")) return baseMoveKey;
+
     const isRotation = ['x','y','z'].includes(baseMoveKey);
     const isSlice = ['M','E','S'].includes(baseMoveKey);
 
@@ -431,8 +434,9 @@ class SpeedCubeGame {
     const labels = {
       'R': 'R', 'L': 'L', 'U': 'U', 'D': 'D', 'F': 'F', 'B': 'B',
       'M': 'M (slice)', 'E': 'E (slice)', 'S': 'S (slice)',
-      'x': 'x (rot)', 'y': 'y (rot)', 'z': 'z (rot)',
-      'wide': 'Wide (hold)', 'prime': "Prime ' (hold)", 'double': '2 (hold)',
+      'y': 'y → (rot right)', "y'": "y' ← (rot left)",
+      'x': 'x ↑ (tilt up)', "x'": "x' ↓ (tilt down)",
+      'z': 'z (rot)', 'wide': 'Wide (hold)', 'prime': "Prime ' (hold)", 'double': '2 (hold)',
     };
 
     for (const [move, label] of Object.entries(labels)) {
